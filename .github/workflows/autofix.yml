@@ -1,16 +1,13 @@
 name: autofix.ci # needed to securely identify the workflow
 
-on:
-  pull_request:
-  push:
-    branches: ["main"]
+on: push
 
 permissions:
   contents: read
 
 jobs:
   autofix:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: corepack enable
